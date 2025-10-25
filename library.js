@@ -1,20 +1,52 @@
 const myLibrary = [];
 
-function Book(id, title, author, pages, isRead,  notes) {
-  if (!new.target) {
-    throw Error("You must use the 'new' operator to call the constructor");
+// function Book(id, title, author, pages, isRead,  notes) {
+//   if (!new.target) {
+//     throw Error("You must use the 'new' operator to call the constructor");
+//   }
+//   this.id = id;
+//   this.title = title;
+//   this.author = author;
+//   this.pages = pages;
+//   this.isRead = isRead;
+//   this.notes = notes;
+//   this.info = function() {
+//      if (this.isRead==true) return `${this.title} by ${this.author}, ${this.pages} pages, read` ;
+//      else return `${this.title} by ${this.author}, ${this.pages} pages, not read yet` ;
+//   }
+// }
+
+// Book.prototype.toggleIsRead = function() {
+//    this.isRead = !this.isRead; 
+// };
+
+class Book {
+  constructor(id, title, author, pages, isRead,  notes) {
+    if (!new.target) {
+      throw Error("You must use the 'new' operator to call the constructor");
+    }
+    this.id = id;
+    this.title = title;
+    this.author = author;
+    this.pages = pages;
+    this.isRead = isRead;
+    this.notes = notes;
+    // this.info = function() {
+    //   if (this.isRead==true) return `${this.title} by ${this.author}, ${this.pages} pages, read` ;
+    //   else return `${this.title} by ${this.author}, ${this.pages} pages, not read yet` ;
+    // }
   }
-  this.id = id;
-  this.title = title;
-  this.author = author;
-  this.pages = pages;
-  this.isRead = isRead;
-  this.notes = notes;
-  this.info = function() {
-     if (this.isRead==true) return `${this.title} by ${this.author}, ${this.pages} pages, read` ;
-     else return `${this.title} by ${this.author}, ${this.pages} pages, not read yet` ;
+  info() {
+    return this.isRead
+      ? `${this.title} by ${this.author}, ${this.pages} pages, read`
+      : `${this.title} by ${this.author}, ${this.pages} pages, not read yet`;
+  }
+  
+  toggleIsRead() {
+        this.isRead = !this.isRead; 
   }
 }
+
 
 function addBookToLibrary(title, author, pages, isRead, notes) {
   // create a book then store it in the array
@@ -31,9 +63,7 @@ function removeBookFromLibrary(bookId) {
     }
 }
 
-Book.prototype.toggleIsRead = function() {
-   this.isRead = !this.isRead; 
-};
+
 
 function bookToggleIsRead(bookId) {
     let indexToToggle = myLibrary.findIndex(book => book.id === bookId);
